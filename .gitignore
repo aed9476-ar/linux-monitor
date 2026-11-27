@@ -1,0 +1,17 @@
+# Packet captures
+*.pcap
+*.pcapng
+
+# Temporary and log files
+*.log
+*.tmp
+
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Python cache
+__pycache__/
+*.pyc
