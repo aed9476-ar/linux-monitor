@@ -1,25 +1,29 @@
 # Linux Monitoring & Automation
-
-A hands-on Linux project focused on system monitoring, disk usage analysis, Bash scripting, and basic automation.
+A hands-on Linux administration project focused on disk usage monitoring, Bash scripting, error handling, and automated report generation.
 
 ## Project Overview
 
-This project demonstrates practical Linux administration skills through Bash scripts that monitor disk usage, identify storage capacity warnings, and generate system monitoring reports.
+This project demonstrates practical Linux system administration skills by collecting filesystem usage information, identifying filesystems with high disk utilization, and generating timestamped monitoring reports.
 
-## Features
+The monitoring script is designed to run independently of the current working directory and includes basic error handling for filesystem data retrieval and report generation.
 
-- Monitor filesystem disk usage using `df`.
-- Display disk utilization in a human-readable format.
-- Detect filesystems with disk usage at or above 80%.
-- Display warning messages for high disk utilization.
-- Practice Bash scripting and Linux command-line operations.
+## Key Features
+
+- Monitor filesystem usage using `df -hP`.
+- Identify filesystems with disk utilization at or above 80%.
+- Display warning messages for high disk usage.
+- Display a success message when all filesystems are below the threshold.
+- Generate timestamped monitoring reports.
+- Append reports to a persistent report file.
+- Resolve project paths dynamically, allowing execution from different directories.
+- Handle common errors related to directory creation, file permissions, disk data retrieval, and report generation.
 
 ## Technologies Used
 
-- Linux (Ubuntu)
+- Ubuntu Linux
 - Bash Scripting
 - Git & GitHub
-- Linux Utilities: `df`, `awk`, `echo`
+- Linux Utilities: `df`, `awk`, `tee`, `printf`, `date`, `mkdir`, `touch`
 
 ## Project Structure
 
@@ -27,19 +31,17 @@ This project demonstrates practical Linux administration skills through Bash scr
 linux-monitor/
 ├── README.md
 ├── reports/
-│   └── health-report.txt
+│   └── .gitkeep
 └── scripts/
-    ├── disk-monitoring.sh
-    └── test.sh
-```
+    └── disk-monitoring.sh
 
-## Getting Started
-
-### Prerequisites
+## Prerequisites
 
 - Linux environment (Ubuntu recommended).
 - Bash shell.
 - Git installed.
+
+## Getting Started
 
 ### Clone the Repository
 
@@ -48,10 +50,10 @@ git clone https://github.com/aed9476-ar/linux-monitor.git
 cd linux-monitor
 ```
 
-### Make Scripts Executable
+### Make the Script Executable
 
 ```bash
-chmod +x scripts/*.sh
+chmod +x scripts/disk-monitoring.sh
 ```
 
 ### Run Disk Monitoring
@@ -60,45 +62,61 @@ chmod +x scripts/*.sh
 ./scripts/disk-monitoring.sh
 ```
 
-### Run Test Script
+The script displays filesystem usage and appends a timestamped report to:
 
-```bash
-./scripts/test.sh
+```text
+reports/health-report.txt
 ```
 
 ## Monitoring Logic
 
-The disk monitoring script uses `df -h` to retrieve filesystem usage and `awk` to identify filesystems reaching the 80% usage threshold.
+The script retrieves filesystem information using:
+
+```bash
+df -hP
+```
+
+The output is stored in a shell variable and reused for both report generation and disk usage analysis.
+
+`awk` processes the filesystem usage percentage and identifies filesystems reaching or exceeding the configured 80% threshold.
 
 Example warning:
 
 ```text
-WARNING: /dev/sda1 is using 85%
+WARNING: /dev/sdb is using 100%
 ```
 
-*Example output is illustrative.*
+## Error Handling
+
+The script includes checks for:
+
+- Report directory creation failures.
+- Report file creation failures.
+- Report file write permissions.
+- Filesystem usage retrieval failures.
+- Report generation and pipeline failures.
 
 ## Skills Demonstrated
 
 - Linux System Administration
 - Bash Scripting
-- Disk Space Monitoring
+- Filesystem Monitoring
+- Linux Permissions
 - Command-Line Automation
+- Error Handling
 - Git Version Control
-- Project Documentation
+- Technical Documentation
 
 ## Future Improvements
 
 - Configurable disk usage thresholds.
-- Timestamped monitoring reports.
-- Automated log generation.
-- System resource monitoring (CPU and Memory).
-- Scheduled monitoring using Cron.
-- Improved error handling and exit codes.
+- CPU and memory monitoring.
+- Automated monitoring using Cron.
+- Email or notification alerts.
+- Automated test cases.
 
 ## Author
 
 Ahmed Diab
 
 GitHub: https://github.com/aed9476-ar
-
