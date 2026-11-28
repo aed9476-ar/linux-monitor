@@ -34,6 +34,7 @@ linux-monitor/
 │   └── .gitkeep
 └── scripts/
     └── disk-monitoring.sh
+```
 
 ## Prerequisites
 
